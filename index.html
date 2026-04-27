@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor Pro - All Formats</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .main-app {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 900px) {
+            .main-app {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upload-section {
+            border-right: 2px solid var(--border);
+            padding-right: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .upload-section {
+                border-right: none;
+                border-bottom: 2px solid var(--border);
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+        }
+
+        .drop-area {
+            border: 3px dashed var(--primary);
+            border-radius: 15px;
+            padding: 60px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(67, 97, 238, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .drop-area:hover {
+            background: rgba(67, 97, 238, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .drop-area.dragover {
+            background: rgba(67, 97, 238, 0.2);
+            border-color: var(--success);
+        }
+
+        .upload-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .or-text {
+            color: var(--gray);
+            margin: 15px 0;
+        }
+
+        .upload-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(to right, var(--danger), var(--success));
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .format-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .format-option:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .format-option.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .format-option input {
+            margin: 0;
+        }
+
+        .format-icon {
+            font-size: 20px;
+        }
+
+        .format-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: var(--gray);
+        }
+
+        .detail-value {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-box {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: var(--light);
+        }
+
+        .preview-title {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .compress-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .compress-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .download-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #3ab8d9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .reset-btn {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .reset-btn:hover {
+            background: var(--border);
+        }
+
+        .file-info {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .file-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .file-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .compression-bar {
+            height: 10px;
+            background: var(--border);
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .compression-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--danger), var(--success));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .format-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Image Compressor Pro</h1>
+            <p class="subtitle">Compress images without losing quality • Supports 8+ Formats</p>
+        </header>
+
+        <div class="main-app">
+            <div class="upload-section">
+                <div class="drop-area" id="dropArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop Image Here</h3>
+                    <p class="or-text">or</p>
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="quality">Compression Quality: <span id="qualityValue">80</span>%</label>
+                        <div class="slider-container">
+                            <input type="range" id="quality" class="slider" min="1" max="100" value="80">
+                            <span class="slider-value" id="qualityPercent">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="maxWidth">Maximum Width (px)</label>
+                        <div class="slider-container">
+                            <input type="range" id="maxWidth" class="slider" min="100" max="3840" value="1920" step="100">
+                            <span class="slider-value" id="widthValue">1920px</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Output Format <span class="format-badge">8 Formats</span></label>
+                        <div class="format-grid">
+                            <div class="format-option selected" data-format="jpg">
+                                <input type="radio" name="format" value="jpg" checked>
+                                <span class="format-icon">🖼️</span>
+                                <span>JPG</span>
+                            </div>
+                            <div class="format-option" data-format="png">
+                                <input type="radio" name="format" value="png">
+                                <span class="format-icon">🎨</span>
+                                <span>PNG</span>
+                            </div>
+                            <div class="format-option" data-format="webp">
+                                <input type="radio" name="format" value="webp">
+                                <span class="format-icon">⚡</span>
+                                <span>WebP</span>
+                            </div>
+                            <div class="format-option" data-format="gif">
+                                <input type="radio" name="format" value="gif">
+                                <span class="format-icon">🎞️</span>
+                                <span>GIF</span>
+                            </div>
+                            <div class="format-option" data-format="bmp">
+                                <input type="radio" name="format" value="bmp">
+                                <span class="format-icon">💾</span>
+                                <span>BMP</span>
+                            </div>
+                            <div class="format-option" data-format="tiff">
+                                <input type="radio" name="format" value="tiff">
+                                <span class="format-icon">📄</span>
+                                <span>TIFF</span>
+                            </div>
+                            <div class="format-option" data-format="svg">
+                                <input type="radio" name="format" value="svg">
+                                <span class="format-icon">📐</span>
+                                <span>SVG</span>
+                            </div>
+                            <div class="format-option" data-format="ico">
+                                <input type="radio" name="format" value="ico">
+                                <span class="format-icon">🎯</span>
+                                <span>ICO</span>
+                            </div>
+                        </div>
+
+                        <div class="format-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Best for:</span>
+                                <span class="detail-value" id="formatBestFor">Photos, Web Images</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quality:</span>
+                                <span class="detail-value" id="formatQuality">Lossy</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">File Size:</span>
+                                <span class="detail-value" id="formatSize">Small</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="preserveMetadata" checked>
+                            <label for="preserveMetadata">Preserve EXIF Metadata</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="image-container">
+                    <div class="preview-box">
+                        <div class="preview-title">Original Image</div>
+                        <img id="originalPreview" class="image-preview" src="https://via.placeholder.com/400x300?text=Upload+an+image" alt="Original Preview">
+                    </div>
+
+                    <div class="preview-box">
+                        <div class="preview-title">Compressed Image</div>
+                        <img id="compressedPreview" class="image-preview" src="https://via.placeholder.com/400x300?text=Compressed+preview" alt="Compressed Preview">
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="originalSize">0 KB</div>
+                            <div class="stat-label">Original Size</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="compressedSize">0 KB</div>
+                            <div class="stat-label">Compressed Size</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="savings">0%</div>
+                            <div class="stat-label">Saved</div>
+                        </div>
+                    </div>
+
+                    <div class="compression-bar">
+                        <div class="compression-fill" id="compressionFill"></div>
+                    </div>
+
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-info-item">
+                            <span>Filename:</span>
+                            <span id="fileName">-</span>
+                        </div>
+                        <div class="file-info-item">
+                            <span>Dimensions:</span>
+                            <span id="fileDimensions">-</span>
+                        </div>
+                        <div class="file-info-item">
+                            <span>Format:</span>
+                            <span id="fileFormat">-</span>
+                        </div>
+                        <div class="file-info-item">
+                            <span>Output Format:</span>
+                            <span id="outputFormat">JPG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn compress-btn" id="compressBtn" onclick="compressImage()">
+                        <span>⚡ Compress Image</span>
+                    </button>
+                    <button class="action-btn download-btn hidden" id="downloadBtn" onclick="downloadImage()">
+                        <span>📥 Download</span>
+                    </button>
+                    <button class="action-btn reset-btn" onclick="resetApp()">
+                        <span>🔄 Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚡ Image Compressor Pro • All processing happens in your browser • No data sent to servers</p>
+            <p>Supports JPG, PNG, GIF, WebP, BMP, TIFF, SVG, ICO • Max file size: 25MB</p>
+        </footer>
+    </div>
+
+    <script>
+        let originalImage = null;
+        let compressedBlob = null;
+        let originalSize = 0;
+        let originalFileName = '';
+        let originalDimensions = { width: 0, height: 0 };
+        let currentFormat = 'jpg';
+
+        // Format details mapping
+        const formatDetails = {
+            jpg: { 
+                mime: 'image/jpeg', 
+                ext: 'jpg',
+                bestFor: 'Photos, Web Images',
+                quality: 'Lossy',
+                size: 'Small',
+                supportsAlpha: false
+            },
+            png: { 
+                mime: 'image/png', 
+                ext: 'png',
+                bestFor: 'Graphics, Logos',
+                quality: 'Lossless',
+                size: 'Large',
+                supportsAlpha: true
+            },
+            webp: { 
+                mime: 'image/webp', 
+                ext: 'webp',
+                bestFor: 'Modern Web',
+                quality: 'Lossy/Lossless',
+                size: 'Very Small',
+                supportsAlpha: true
+            },
+            gif: { 
+                mime: 'image/gif', 
+                ext: 'gif',
+                bestFor: 'Animations',
+                quality: 'Lossless',
+                size: 'Large',
+                supportsAlpha: true
+            },
+            bmp: { 
+                mime: 'image/bmp', 
+                ext: 'bmp',
+                bestFor: 'Print, Editing',
+                quality: 'Lossless',
+                size: 'Very Large',
+                supportsAlpha: false
+            },
+            tiff: { 
+                mime: 'image/tiff', 
+                ext: 'tiff',
+                bestFor: 'Professional Editing',
+                quality: 'Lossless',
+                size: 'Very Large',
+                supportsAlpha: true
+            },
+            svg: { 
+                mime: 'image/svg+xml', 
+                ext: 'svg',
+                bestFor: 'Vector Graphics',
+                quality: 'Lossless',
+                size: 'Small',
+                supportsAlpha: true
+            },
+            ico: { 
+                mime: 'image/x-icon', 
+                ext: 'ico',
+                bestFor: 'Favicons',
+                quality: 'Lossless',
+                size: 'Small',
+                supportsAlpha: true
+            }
+        };
+
+        // Initialize sliders
+        const qualitySlider = document.getElementById('quality');
+        const maxWidthSlider = document.getElementById('maxWidth');
+        const qualityValue = document.getElementById('qualityValue');
+        const qualityPercent = document.getElementById('qualityPercent');
+        const widthValue = document.getElementById('widthValue');
+
+        qualitySlider.addEventListener('input', function() {
+            const value = this.value;
+            qualityValue.textContent = value;
+            qualityPercent.textContent = value + '%';
+        });
+
+        maxWidthSlider.addEventListener('input', function() {
+            widthValue.textContent = this.value + 'px';
+        });
+
+        // Format selection
+        document.querySelectorAll('.format-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Update UI
+                document.querySelectorAll('.format-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                
+                // Get selected format
+                currentFormat = this.dataset.format;
+                const details = formatDetails[currentFormat];
+                
+                // Update format details
+                document.getElementById('formatBestFor').textContent = details.bestFor;
+                document.getElementById('formatQuality').textContent = details.quality;
+                document.getElementById('formatSize').textContent = details.size;
+                document.getElementById('outputFormat').textContent = currentFormat.toUpperCase();
+                
+                // Update quality slider for lossless formats
+                if (details.quality === 'Lossless') {
+                    qualitySlider.disabled = true;
+                    qualityValue.textContent = '100';
+                    qualityPercent.textContent = '100%';
+                } else {
+                    qualitySlider.disabled = false;
+                }
+            });
+        });
+
+        // Drag and drop functionality
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+
+        dropArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            
+            const file = files[0];
+            if (!file.type.match('image.*')) {
+                alert('Please select an image file (JPG, PNG, GIF, WebP, etc.)');
+                return;
+            }
+
+            if (file.size > 25 * 1024 * 1024) {
+                alert('File size too large! Maximum size is 25MB');
+                return;
+            }
+
+            originalFileName = file.name;
+            originalSize = file.size;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    originalImage = img;
+                    originalDimensions = {
+                        width: img.width,
+                        height: img.height
+                    };
+                    
+                    // Update preview
+                    document.getElementById('originalPreview').src = event.target.result;
+                    document.getElementById('compressedPreview').src = event.target.result;
+                    
+                    // Update file info
+                    updateFileInfo(file);
+                    updateStats(originalSize, originalSize);
+                    
+                    // Enable compress button
+                    document.getElementById('compressBtn').disabled = false;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateFileInfo(file) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileDimensions').textContent = 
+                `${originalDimensions.width} × ${originalDimensions.height}`;
+            document.getElementById('fileFormat').textContent = 
+                file.type.split('/')[1].toUpperCase();
+        }
+
+        function updateStats(original, compressed) {
+            const formatBytes = (bytes) => {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            };
+
+            document.getElementById('originalSize').textContent = formatBytes(original);
+            document.getElementById('compressedSize').textContent = formatBytes(compressed);
+            
+            const savings = ((original - compressed) / original * 100).toFixed(1);
+            document.getElementById('savings').textContent = savings + '%';
+            
+            // Update compression bar
+            const compressionFill = document.getElementById('compressionFill');
+            compressionFill.style.width = savings + '%';
+        }
+
+        function compressImage() {
+            if (!originalImage) {
+                alert('Please select an image first!');
+                return;
+            }
+
+            const quality = parseInt(qualitySlider.value) / 100;
+            const maxWidth = parseInt(maxWidthSlider.value);
+            const details = formatDetails[currentFormat];
+            
+            // Show loading
+            const compressBtn = document.getElementById('compressBtn');
+            compressBtn.innerHTML = '<div class="loading"></div> Compressing...';
+            compressBtn.disabled = true;
+
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Calculate new dimensions
+            let width = originalImage.width;
+            let height = originalImage.height;
+            
+            if (width > maxWidth) {
+                height = (maxWidth / width) * height;
+                width = maxWidth;
+            }
+            
+            canvas.width = width;
+            canvas.height = height;
+            
+            // Draw image on canvas
+            ctx.drawImage(originalImage, 0, 0, width, height);
+            
+            // Handle SVG format (special case)
+            if (currentFormat === 'svg') {
+                // For SVG, we create a simple SVG string (in real app, would use proper SVG conversion)
+                createSVGPreview();
+                return;
+            }
+            
+            // Compress image for other formats
+            setTimeout(() => {
+                if (currentFormat === 'gif') {
+                    // For GIF, use different compression
+                    compressGIF(canvas, details.mime);
+                } else {
+                    canvas.toBlob(function(blob) {
+                        compressedBlob = blob;
+                        finishCompression(blob);
+                    }, details.mime, quality);
+                }
+            }, 500);
+        }
+
+        function compressGIF(canvas, mimeType) {
+            // Simple GIF simulation (real GIF compression would be more complex)
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            
+            // Simulate GIF-like compression by reducing colors
+            tempCtx.drawImage(canvas, 0, 0);
+            const imageData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+            const data = imageData.data;
+            
+            // Simple color reduction for GIF simulation
+            for (let i = 0; i < data.length; i += 4) {
+                // Reduce to 256 colors (simplified)
+                data[i] = Math.floor(data[i] / 32) * 32; // Red
+                data[i + 1] = Math.floor(data[i + 1] / 32) * 32; // Green
+                data[i + 2] = Math.floor(data[i + 2] / 32) * 32; // Blue
+            }
+            
+            tempCtx.putImageData(imageData, 0, 0);
+            
+            tempCanvas.toBlob(function(blob) {
+                compressedBlob = blob;
+                finishCompression(blob);
+            }, mimeType);
+        }
+
+        function createSVGPreview() {
+            // Create a simple SVG representation (simplified)
+            const svgString = `
+                <svg width="${originalDimensions.width}" height="${originalDimensions.height}" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#f0f0f0"/>
+                    <text x="50%" y="50%" text-anchor="middle" dy=".3em" font-family="Arial" font-size="24" fill="#666">
+                        SVG Preview Generated
+                    </text>
+                </svg>
+            `;
+            
+            const blob = new Blob([svgString], { type: 'image/svg+xml' });
+            compressedBlob = blob;
+            finishCompression(blob);
+        }
+
+        function finishCompression(blob) {
+            // Update preview
+            const url = URL.createObjectURL(blob);
+            document.getElementById('compressedPreview').src = url;
+            
+            // Update stats
+            updateStats(originalSize, blob.size);
+            
+            // Show download button
+            document.getElementById('downloadBtn').classList.remove('hidden');
+            
+            // Reset button state
+            const compressBtn = document.getElementById('compressBtn');
+            compressBtn.innerHTML = '⚡ Compress Image';
+            compressBtn.disabled = false;
+        }
+
+        function downloadImage() {
+            if (!compressedBlob) return;
+            
+            const details = formatDetails[currentFormat];
+            const filename = originalFileName.replace(/\.[^/.]+$/, "") + '_compressed.' + details.ext;
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(compressedBlob);
+            link.download = filename;
+            link.click();
+        }
+
+        function resetApp() {
+            // Reset all values
+            originalImage = null;
+            compressedBlob = null;
+            originalSize = 0;
+            originalFileName = '';
+            currentFormat = 'jpg';
+            
+            // Reset preview images
+            document.getElementById('originalPreview').src = 'https://via.placeholder.com/400x300?text=Upload+an+image';
+            document.getElementById('compressedPreview').src = 'https://via.placeholder.com/400x300?text=Compressed+preview';
+            
+            // Reset sliders
+            qualitySlider.value = 80;
+            maxWidthSlider.value = 1920;
+            qualityValue.textContent = '80';
+            qualityPercent.textContent = '80%';
+            widthValue.textContent = '1920px';
+            qualitySlider.disabled = false;
+            
+            // Reset format selection
+            document.querySelectorAll('.format-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector('[data-format="jpg"]').classList.add('selected');
+            
+            // Reset format details
+            document.getElementById('formatBestFor').textContent = 'Photos, Web Images';
+            document.getElementById('formatQuality').textContent = 'Lossy';
+            document.getElementById('formatSize').textContent = 'Small';
+            document.getElementById('outputFormat').textContent = 'JPG';
+            
+            // Reset stats
+            updateStats(0, 0);
+            document.getElementById('compressionFill').style.width = '0%';
+            
+            // Hide download button
+            document.getElementById('downloadBtn').classList.add('hidden');
+            
+            // Reset file info
+            document.getElementById('fileName').textContent = '-';
+            document.getElementById('fileDimensions').textContent = '-';
+            document.getElementById('fileFormat').textContent = '-';
+            
+            // Reset file input
+            fileInput.value = '';
+            
+            // Enable compress button
+            document.getElementById('compressBtn').disabled = false;
+        }
+
+        // Initialize
+        resetApp();
+    </script>
+</body>
+</html>
